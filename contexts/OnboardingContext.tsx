@@ -53,14 +53,21 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
 
   // Load onboarding status from localStorage on mount
   useEffect(() => {
-    const savedStatus = localStorage.getItem('puyok-onboarding-status')
-    if (savedStatus) {
-      const parsedStatus = JSON.parse(savedStatus)
-      setOnboardingStatus(parsedStatus)
-      // Never auto-show modal - only show when triggered
-      setShowOnboardingModal(false)
-    } else {
-      // First time user - don't auto-show onboarding, wait for trigger
+    try {
+      const savedStatus = localStorage.getItem('puyok-onboarding-status')
+      if (savedStatus) {
+        const parsedStatus = JSON.parse(savedStatus)
+        setOnboardingStatus(parsedStatus)
+        // Never auto-show modal - only show when triggered
+        setShowOnboardingModal(false)
+      } else {
+        // First time user - don't auto-show onboarding, wait for trigger
+        setShowOnboardingModal(false)
+      }
+    } catch (error) {
+      // Corrupted JSON or storage issue -> reset gracefully
+      localStorage.removeItem('puyok-onboarding-status')
+      setOnboardingStatus(defaultOnboardingStatus)
       setShowOnboardingModal(false)
     }
   }, [])
@@ -133,31 +140,41 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
   }
 
   const isReturningUser = () => {
-    const savedStatus = localStorage.getItem('puyok-onboarding-status')
-    const hasWalletHistory = localStorage.getItem('walletConnected') === 'true'
-    const hasAuthToken = localStorage.getItem('authToken')
+    try {
+      const savedStatus = localStorage.getItem('puyok-onboarding-status')
+      const hasWalletHistory = localStorage.getItem('walletConnected') === 'true'
+      const hasAuthToken = localStorage.getItem('authToken')
 
-    return !!(savedStatus && JSON.parse(savedStatus).isOnboardingComplete) || hasWalletHistory || hasAuthToken
+      const completed = savedStatus ? !!JSON.parse(savedStatus).isOnboardingComplete : false
+      return completed || hasWalletHistory || !!hasAuthToken
+    } catch {
+      return false
+    }
   }
 
   const quickLogin = () => {
     // For returning users, just show wallet connection options without full onboarding
-    const savedWallet = localStorage.getItem('walletAddress')
-    if (savedWallet) {
-      // Auto-connect if wallet was previously connected
-      setOnboardingStatus(prev => ({
-        ...prev,
-        hasConnectedWallet: true,
-        hasAgreedToTerms: true,
-        hasCreatedProfile: true,
-        hasCompletedLogin: true,
-        isOnboardingComplete: true,
-        isNewUser: false,
-        walletAddress: savedWallet,
-        currentStep: 'completed'
-      }))
-    } else {
-      // Show wallet connection step only
+    try {
+      const savedWallet = localStorage.getItem('walletAddress')
+      if (savedWallet) {
+        // Auto-connect if wallet was previously connected
+        setOnboardingStatus(prev => ({
+          ...prev,
+          hasConnectedWallet: true,
+          hasAgreedToTerms: true,
+          hasCreatedProfile: true,
+          hasCompletedLogin: true,
+          isOnboardingComplete: true,
+          isNewUser: false,
+          walletAddress: savedWallet,
+          currentStep: 'completed'
+        }))
+      } else {
+        // Show wallet connection step only
+        setOnboardingStep('wallet-connection')
+        setShowOnboardingModal(true)
+      }
+    } catch {
       setOnboardingStep('wallet-connection')
       setShowOnboardingModal(true)
     }
