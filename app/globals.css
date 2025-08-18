@@ -36,6 +36,9 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --brand-green: 142 71% 45%;
+    /* Golden ratio variables */
+    --phi: 1.618;
+    --phi-inv: 0.618;
   }
 
   .dark {
@@ -64,6 +67,9 @@
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
     --brand-green: 142 71% 45%;
+    /* Golden ratio variables (same across themes) */
+    --phi: 1.618;
+    --phi-inv: 0.618;
   }
 }
 
@@ -239,4 +245,47 @@
   height: 1.25rem;
   width: 1.25rem;
   color: #fff;
+}
+
+/* Golden ratio utilities */
+@layer utilities {
+  /* Centered page container that scales with phi */
+  .phi-container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    max-width: clamp(320px, calc(100vw * var(--phi-inv)), 1280px);
+  }
+
+  @media (min-width: 768px) {
+    .phi-container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  /* Golden ratio two-column grid, stacks on mobile */
+  .phi-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: calc(1rem * var(--phi));
+  }
+
+  @media (min-width: 1024px) {
+    .phi-grid {
+      grid-template-columns: 1fr 1.618fr;
+      align-items: start;
+    }
+
+    .phi-grid.reverse {
+      grid-template-columns: 1.618fr 1fr;
+    }
+  }
+
+  /* Vertical rhythm based on phi */
+  .phi-stack > * + * {
+    margin-top: calc(0.5rem * var(--phi));
+  }
 }

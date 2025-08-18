@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 export default function UploadProofLoading() {
   return (
-    <div className="container mx-auto py-10 px-4 md:px-6">
+    <div className="phi-container py-10">
       <div className="space-y-6">
         <Skeleton className="h-10 w-3/4" />
         <Skeleton className="h-6 w-1/2" />

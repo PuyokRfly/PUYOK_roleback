@@ -298,7 +298,7 @@ function StickyHeader() {
     <header className={`sticky top-0 z-50 transition-all duration-300 ${
       isScrolled ? 'bg-slate-900/95 backdrop-blur-xl border-b border-slate-700/50' : 'bg-transparent'
     }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="phi-container">
         <div className="flex items-center justify-between h-14 sm:h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 flex-shrink-0">
@@ -1680,7 +1680,7 @@ export default function OrderDetailPage() {
       {/* Sticky Header */}
       <StickyHeader />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+      <div className="phi-container py-4 sm:py-6 lg:py-8">
         {/* Mobile-First Layout */}
         <div className="space-y-6 lg:space-y-0">
           {/* Mobile: Asset Visual First */}

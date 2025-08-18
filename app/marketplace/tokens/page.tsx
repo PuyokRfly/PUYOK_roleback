@@ -646,7 +646,7 @@ export default function TokensOrderBookPage() {
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
       {/* Header */}
       <div className="border-b border-slate-700/50 bg-slate-900/95 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="phi-container py-6">
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-bold text-white">Token Order Book</h1>
@@ -663,7 +663,7 @@ export default function TokensOrderBookPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="phi-container py-8">
         {/* Token Selector */}
         <div className="mb-8">
           <Label className="text-white font-medium mb-3 block">Select Token</Label>

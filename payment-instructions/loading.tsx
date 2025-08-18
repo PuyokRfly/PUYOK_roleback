@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
 export default function PaymentInstructionsLoading() {
   return (
-    <div className="container mx-auto py-10 px-4 md:px-6">
+    <div className="phi-container py-10">
       <Skeleton className="h-10 w-3/4 mb-2" />
       <Skeleton className="h-6 w-1/2 mb-8" />
 
