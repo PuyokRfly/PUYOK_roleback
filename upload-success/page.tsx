@@ -5,7 +5,7 @@ import Link from "next/link"
 
 export default function UploadSuccessPage() {
   return (
-    <div className="flex items-center justify-center min-h-[calc(100vh-8rem)] px-4">
+    <div className="phi-container min-h-[calc(100vh-8rem)] flex items-center justify-center py-10">
       <Card className="w-full max-w-md text-center p-8 bg-card border border-border shadow-lg">
         <CardContent className="p-0">
           <CheckCircle className="w-20 h-20 text-green-500 mx-auto mb-6" />

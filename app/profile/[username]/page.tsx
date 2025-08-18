@@ -1076,7 +1076,7 @@ export default function CreatorProfilePage({ params }: CreatorProfilePageProps) 
         <AnimatedBackground className="opacity-30" particleCount={30} />
       {/* Enhanced Header Navigation */}
       <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-lg border-b border-border shadow-sm">
-        <div className="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+        <div className="phi-container h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon" onClick={() => router.back()} className="hover:bg-accent">
               <ArrowLeft className="w-5 h-5" />
@@ -1156,7 +1156,7 @@ export default function CreatorProfilePage({ params }: CreatorProfilePageProps) 
         </div>
 
         {/* Enhanced Profile Info Overlay */}
-        <div className="max-w-7xl mx-auto px-6 md:px-10">
+        <div className="phi-container">
           <div className="relative -mt-24 md:-mt-28">
             <div className="flex flex-col lg:flex-row lg:items-end gap-8">
               {/* Enhanced Avatar Section */}
@@ -1314,7 +1314,7 @@ export default function CreatorProfilePage({ params }: CreatorProfilePageProps) 
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-10 py-12">
+      <div className="phi-container py-12">
         <div className="grid grid-cols-1 xl:grid-cols-4 gap-8">
           {/* Enhanced Left Sidebar */}
           <div className="xl:col-span-1 space-y-8">

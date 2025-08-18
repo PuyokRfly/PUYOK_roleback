@@ -1804,7 +1804,7 @@ AI Market Analysis:
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
       {/* Marketplace Header */}
       <div className="border-b border-slate-700/50 bg-slate-900/95 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div className="phi-container py-4">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-sm text-slate-400 mb-4">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
@@ -1902,7 +1902,7 @@ AI Market Analysis:
 
       {/* Main Marketplace Tabs */}
       <div className="border-b border-slate-700/30 bg-slate-900/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="phi-container">
           <div className="flex gap-0 overflow-x-auto scrollbar-hide">
             <button
               onClick={() => setActiveTab("nfts")}
@@ -1952,7 +1952,7 @@ AI Market Analysis:
 
       {/* Order Book & Analytics Dashboard */}
       <div className="border-b border-slate-700/50 bg-slate-900/50 pt-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="phi-container py-6">
           {/* Mobile-First Dashboard Controls */}
           <div className="mb-6">
             {/* Mobile: Horizontal scroll with indicators */}
@@ -2331,7 +2331,7 @@ AI Market Analysis:
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="phi-container py-6">
         {/* Tab Content */}
         {activeTab === "nfts" && (
         <div className="flex flex-col lg:flex-row gap-6">

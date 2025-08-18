@@ -116,7 +116,7 @@ export default function UserProfilePage({ params }: { params: { username: string
   }
 
   return (
-    <div className="container mx-auto py-10 px-4 md:px-6">
+    <div className="phi-container py-10">
       <Card className="bg-card border border-border p-6 mb-8">
         <CardContent className="flex flex-col md:flex-row items-center md:items-start gap-6 p-0">
           <Avatar className="w-28 h-28 md:w-36 md:h-36 border-4 border-primary/50">

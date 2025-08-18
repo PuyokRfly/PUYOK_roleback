@@ -643,7 +643,7 @@ export default function LandingPage() {
 
       {/* Enhanced Hero Section with Pioneer NFT Integration */}
       <section className="relative py-20 md:py-32 overflow-hidden">
-        <div className="relative max-w-7xl mx-auto px-6 md:px-10">
+        <div className="relative phi-container">
           <div className="grid grid-cols-1 lg:grid-cols-8 gap-8 items-center min-h-[600px]">
             {/* Left Column - Hero Content */}
             <motion.div
@@ -880,7 +880,7 @@ export default function LandingPage() {
         transition={{ duration: 0.8 }}
       >
         <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-5" />
-        <div className="max-w-7xl mx-auto px-6 md:px-10 relative">
+        <div className="phi-container relative">
           {/* Section Header */}
           <div className="flex items-center justify-between mb-16">
             <div>
@@ -1338,7 +1338,7 @@ export default function LandingPage() {
         transition={{ duration: 0.8 }}
       >
         <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-5" />
-        <div className="max-w-7xl mx-auto px-6 md:px-10 relative">
+        <div className="phi-container relative">
           {/* Enhanced Header */}
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-3 bg-slate-800/30 border border-slate-600/30 rounded-full px-6 py-3 mb-6">

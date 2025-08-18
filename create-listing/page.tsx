@@ -99,11 +99,11 @@ export default function CreateListingPage() {
   }
 
   return (
-    <div className="container mx-auto py-10 px-4 md:px-6">
+    <div className="phi-container py-10">
       <h1 className="text-3xl font-bold mb-2">Create New Listing</h1>
       <p className="text-muted-foreground mb-8">List your NFT or Token for sale on the marketplace.</p>
 
-      <form onSubmit={handleSubmit} className="space-y-8">
+      <form onSubmit={handleSubmit} className="phi-stack">
         <Card className="bg-card border border-border p-6">
           <CardHeader className="p-0 mb-6">
             <CardTitle className="text-2xl font-semibold flex items-center gap-2">
