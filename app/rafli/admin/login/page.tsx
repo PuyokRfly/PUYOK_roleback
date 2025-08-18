@@ -13,6 +13,8 @@ import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 
+export const dynamic = "force-dynamic"
+
 // Sample admin credentials (in production, this should be in a secure database)
 const ADMIN_CREDENTIALS = [
   {
